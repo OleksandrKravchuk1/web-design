@@ -23,6 +23,16 @@
   }
 }
 
+@keyframes dt-shimmer {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+
+  to {
+    background-position: -100% 0, 0 0;
+  }
+}
+
 .is-appearing {
   animation: dt-slide-up map.get($duration, slow) $easing both;
 }

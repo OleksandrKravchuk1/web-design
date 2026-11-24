@@ -55,6 +55,11 @@
     }
   }
 
+  // category radios rendered from the API become flex items of the group
+  &__dynamic {
+    display: contents;
+  }
+
   &__option {
     @include flex(row, flex-start, center, space(2));
     @include text-style(12px, 1.4, 500);

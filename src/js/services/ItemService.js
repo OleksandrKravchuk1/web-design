@@ -32,7 +32,10 @@ export class ItemService {
   }
 
   async getList({ q = "", category = "", local = false, sort = DEFAULT_SORT, order = "", page = 1, limit = 9 } = {}, { signal } = {}) {
-    const categories = await this.getCategories();
+    // categories are needed before the request only when filtering by category,
+    // otherwise both requests run in parallel
+    const categoriesRequest = this.getCategories();
+    const categories = category ? await categoriesRequest : null;
     const { field, order: defaultOrder } = SORTS[sort] ?? SORTS[DEFAULT_SORT];
 
     const params = { _page: page, _limit: limit, _sort: field, _order: order || defaultOrder };
@@ -47,15 +50,35 @@ export class ItemService {
       params.local = true;
     }
 
-    const response = await this.client.get(this.resource, { params, signal });
+    const [response, allCategories] = await Promise.all([
+      this.client.get(this.resource, { params, signal }),
+      categoriesRequest,
+    ]);
     const total = Number(response.headers["x-total-count"] ?? response.data.length);
 
     return {
-      items: response.data.map((tool) => this.withCategory(tool, categories)),
+      items: response.data.map((tool) => this.withCategory(tool, allCategories)),
       total,
       page,
       limit,
       pages: Math.max(1, Math.ceil(total / limit)),
+    };
+  }
+
+  /** Totals for the category filter: one `_limit=1` request per category, read from X-Total-Count. */
+  async getCategoryCounts() {
+    const categories = await this.getCategories();
+    const count = async (params) => {
+      const response = await this.client.get(this.resource, { params: { ...params, _page: 1, _limit: 1 } });
+      return Number(response.headers["x-total-count"] ?? 0);
+    };
+    const [all, ...perCategory] = await Promise.all([
+      count({}),
+      ...categories.map((category) => count({ categoryId: category.id })),
+    ]);
+    return {
+      all,
+      bySlug: Object.fromEntries(categories.map((category, index) => [category.slug, perCategory[index]])),
     };
   }
 

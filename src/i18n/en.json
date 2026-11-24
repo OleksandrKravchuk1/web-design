@@ -136,8 +136,9 @@
     },
     "sort": {
       "popular": "Most Popular",
-      "name": "Alphabetical (A-Z)",
-      "recent": "Recently Added"
+      "liked": "Most Liked",
+      "recent": "Recently Added",
+      "name": "Alphabetical (A-Z)"
     },
     "count": {
       "showing": "Showing",
@@ -157,11 +158,18 @@
     "pagination": {
       "label": "Pagination",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "page": "Page"
     },
     "note": {
       "local": "Executed locally in sandbox",
       "network": "Zero network requests"
+    },
+    "results": "Tool results",
+    "noscript": "The catalog loads tools from the API and needs JavaScript.",
+    "error": {
+      "title": "Could not load micro-utilities",
+      "retry": "Retry"
     }
   },
   "about": {

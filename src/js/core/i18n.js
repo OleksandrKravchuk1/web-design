@@ -18,9 +18,14 @@ export class I18n {
     }
   }
 
-  translate(key) {
-    const value = key.split(".").reduce((obj, part) => obj?.[part], DICTIONARIES[this.lang]);
+  translate(key, lang = this.lang) {
+    const value = key.split(".").reduce((obj, part) => obj?.[part], DICTIONARIES[lang]);
     return typeof value === "string" ? value : null;
+  }
+
+  /** For text rendered by JS: current language, then English, then the key itself. */
+  t(key) {
+    return this.translate(key) ?? this.translate(key, DEFAULT_LANG) ?? key;
   }
 
   apply() {
