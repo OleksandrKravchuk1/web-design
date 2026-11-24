@@ -32,8 +32,6 @@ export class ItemService {
   }
 
   async getList({ q = "", category = "", local = false, sort = DEFAULT_SORT, order = "", page = 1, limit = 9 } = {}, { signal } = {}) {
-    // categories are needed before the request only when filtering by category,
-    // otherwise both requests run in parallel
     const categoriesRequest = this.getCategories();
     const categories = category ? await categoriesRequest : null;
     const { field, order: defaultOrder } = SORTS[sort] ?? SORTS[DEFAULT_SORT];
@@ -65,7 +63,6 @@ export class ItemService {
     };
   }
 
-  /** Totals for the category filter: one `_limit=1` request per category, read from X-Total-Count. */
   async getCategoryCounts() {
     const categories = await this.getCategories();
     const count = async (params) => {

@@ -18,7 +18,6 @@ const toPositiveInt = (value, fallback) => {
   return Number.isInteger(number) && number > 0 ? number : fallback;
 };
 
-/** The URL is the source of truth: any value that fails validation falls back to its default. */
 export function readState(search = window.location.search) {
   const params = new URLSearchParams(search);
   const limit = toPositiveInt(params.get("limit"), DEFAULTS.limit);
@@ -34,7 +33,6 @@ export function readState(search = window.location.search) {
   };
 }
 
-/** Only non-default values go to the URL; foreign params (e.g. ?lang=uk) are kept. */
 export function toSearch(state, base = window.location.search) {
   const params = new URLSearchParams(base);
   KEYS.forEach((key) => params.delete(key));

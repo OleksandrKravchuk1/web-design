@@ -6,10 +6,6 @@ import { readState, writeState, DEFAULTS } from "../utils/queryState.js";
 const VIEW_KEY = "dt-catalog-view";
 const MAX_SKELETONS = 9;
 
-/**
- * tools.html: state lives in the URL, the service brings a ready page from the API,
- * views draw it. Only the latest request is allowed to render.
- */
 export class CatalogController {
   constructor(root, { service, t }) {
     this.root = root;
@@ -35,7 +31,7 @@ export class CatalogController {
   }
 
   mount() {
-    writeState(this.state, { replace: true }); // normalize invalid values in the URL
+    writeState(this.state, { replace: true });
     this.filters.sync(this.state);
     this.loadCategories();
     this.load();
@@ -47,7 +43,6 @@ export class CatalogController {
     });
   }
 
-  /** Any filter change resets to page 1; only pagination keeps the page. */
   update(patch, { keepPage = false, replace = false } = {}) {
     const next = { ...this.state, ...patch, page: keepPage ? patch.page ?? this.state.page : 1 };
     const changed = Object.keys(next).some((key) => next[key] !== this.state[key]);
@@ -76,13 +71,11 @@ export class CatalogController {
     try {
       const [categories, counts] = await Promise.all([this.service.getCategories(), this.service.getCategoryCounts()]);
       this.filters.renderCategories(categories, counts);
-    } catch {
-      // the list shows the error state with Retry; the filter keeps only "All"
-    }
+    } catch {}
   }
 
   async load() {
-    this.request?.abort(); // an outdated request must not overwrite a newer result
+    this.request?.abort();
     const request = new AbortController();
     this.request = request;
 
@@ -95,7 +88,6 @@ export class CatalogController {
         return;
       }
 
-      // ?page=9 when only 4 pages exist: go to the last page instead of showing "nothing found"
       if (!result.items.length && result.total > 0 && state.page > result.pages) {
         this.update({ page: result.pages }, { keepPage: true, replace: true });
         return;
@@ -121,7 +113,6 @@ export class CatalogController {
     this.countTotal.textContent = total;
   }
 
-  /** "Reset Filters" and category pills inside cards work without a page reload. */
   bindLinks(empty) {
     empty.querySelector("[data-action='reset']")?.addEventListener("click", (event) => {
       event.preventDefault();
@@ -148,9 +139,7 @@ export class CatalogController {
     let saved = "grid";
     try {
       saved = localStorage.getItem(VIEW_KEY) ?? "grid";
-    } catch {
-      // storage may be unavailable
-    }
+    } catch {}
     apply(saved);
 
     group.addEventListener("click", (event) => {
@@ -161,9 +150,7 @@ export class CatalogController {
       apply(button.dataset.view);
       try {
         localStorage.setItem(VIEW_KEY, button.dataset.view);
-      } catch {
-        // storage may be unavailable
-      }
+      } catch {}
     });
   }
 }

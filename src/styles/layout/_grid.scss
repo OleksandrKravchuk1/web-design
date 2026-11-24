@@ -17,7 +17,6 @@
     }
   }
 
-  // catalog "List view": one card per row on every breakpoint
   &--list &__item {
     @include col(12);
 

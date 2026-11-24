@@ -2,10 +2,6 @@ import { h, debounce } from "../utils/dom.js";
 
 export const SEARCH_DEBOUNCE = 300;
 
-/**
- * The catalog filter form: reflects the state in its controls and reports user changes
- * as state patches. Search is debounced; every other control applies immediately.
- */
 export class FiltersView {
   constructor(form, { onChange } = {}) {
     this.form = form;
@@ -34,7 +30,6 @@ export class FiltersView {
       }
     });
 
-    // Enter in the search field / "Apply filters": apply right away, without waiting for the debounce
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       this.debouncedSearch.cancel();
@@ -46,7 +41,6 @@ export class FiltersView {
     this.onChange?.(patch);
   }
 
-  /** Put the state into the controls (initial load, Back/Forward, reset). */
   sync(state) {
     this.debouncedSearch.cancel();
     if (this.search.value.trim() !== state.q) {
@@ -64,10 +58,9 @@ export class FiltersView {
     if (match) {
       match.checked = true;
     }
-    this.pendingCategory = slug; // categories may arrive after sync()
+    this.pendingCategory = slug;
   }
 
-  /** Category radios come from the API; counts come from X-Total-Count. */
   renderCategories(categories, counts) {
     this.categories.replaceChildren(
       ...categories.map((category) =>

@@ -1,9 +1,8 @@
 import { h } from "../utils/dom.js";
 
-/** Knows only about pages: how many, which one is current, which buttons to draw. */
 export class Paginator {
   constructor(root, { onChange, t } = {}) {
-    this.root = root; // <nav> landmark
+    this.root = root;
     this.list = root.querySelector("ul");
     this.onChange = onChange;
     this.t = t ?? ((key) => key);

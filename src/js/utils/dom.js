@@ -1,10 +1,3 @@
-/**
- * Builds DOM nodes without innerHTML: text always goes through textContent / text nodes,
- * so values from the API cannot inject markup.
- *
- * h("a", { className: "dt-pill", href: "#" }, "Formatters")
- * h("li", { dataset: { id: 3 }, "aria-current": "page" }, [child, "text"])
- */
 export function h(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
 

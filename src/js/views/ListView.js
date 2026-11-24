@@ -1,15 +1,11 @@
 import { h } from "../utils/dom.js";
 
-/**
- * Knows only the DOM of the catalog: skeletons, cards, empty and error states.
- * Gets plain tool objects; has no idea where they come from.
- */
 export class ListView {
   constructor({ region, list, empty, error }, { t, toolUrl, onRetry } = {}) {
-    this.region = region; // wrapper with aria-busy
-    this.list = list; // <ol>
-    this.empty = empty; // <section> "No matching…"
-    this.error = error; // <section role="alert"> with [data-error-message] and [data-action="retry"]
+    this.region = region;
+    this.list = list;
+    this.empty = empty;
+    this.error = error;
     this.t = t ?? ((key) => key);
     this.toolUrl = toolUrl ?? ((tool) => `./tool.html?tool=${encodeURIComponent(tool.slug)}`);
 
