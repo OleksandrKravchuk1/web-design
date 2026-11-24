@@ -169,3 +169,29 @@
     color: $color-text-muted;
   }
 }
+
+.dt-suggest {
+  @include flex(column, flex-start, stretch, space(3));
+
+  width: 100%;
+  max-width: rem(800px);
+  margin-inline: auto;
+  scroll-margin-top: space(10);
+
+  &__eyebrow {
+    @include eyebrow;
+
+    text-align: center;
+  }
+
+  &__title {
+    text-align: center;
+  }
+
+  &__lead {
+    @include lead;
+
+    margin: 0 auto space(4);
+    text-align: center;
+  }
+}

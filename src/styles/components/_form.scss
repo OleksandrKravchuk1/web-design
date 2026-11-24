@@ -1,0 +1,132 @@
+@use "../abstracts" as *;
+
+.dt-form {
+  @include card;
+
+  display: grid;
+  gap: space(4);
+  padding: space(4);
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: space(6);
+    padding: space(6);
+  }
+
+  &__note,
+  &__actions,
+  &__status,
+  &__field--wide {
+    @include media-up(md) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__note {
+    @include text-style(12px, 1.4, 500);
+
+    color: $color-text-muted;
+    font-family: $font-mono;
+  }
+
+  &__field {
+    @include flex(column, flex-start, stretch, space(1));
+
+    position: relative;
+  }
+
+  &__label {
+    @include text-style(11px, 1.4, 600);
+
+    color: $color-text-muted;
+    font-family: $font-mono;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__required {
+    color: $color-error;
+  }
+
+  &__input {
+    @include field;
+
+    width: 100%;
+
+    &[aria-invalid="true"] {
+      border-color: $color-error;
+      background: alpha($color-error, 0.06);
+    }
+  }
+
+  &__textarea {
+    min-height: rem(120px);
+  }
+
+  &__hint,
+  &__counter {
+    @include text-style(12px, 1.4);
+
+    color: $color-text-muted;
+  }
+
+  &__counter {
+    align-self: flex-end;
+    font-family: $font-mono;
+  }
+
+  &__error {
+    @include text-style(12px, 1.4, 500);
+
+    color: $color-error;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__check {
+    @include flex(row, flex-start, flex-start, space(2));
+    @include text-style(14px, 1.45);
+
+    cursor: pointer;
+
+    input {
+      flex-shrink: 0;
+      margin-top: rem(3px);
+    }
+
+    input[aria-invalid="true"] {
+      outline: 2px solid $color-error;
+      outline-offset: 2px;
+    }
+  }
+
+  &__actions {
+    @include flex(row, flex-start, center, space(3));
+
+    flex-wrap: wrap;
+  }
+
+  &__status {
+    @include text-style(14px, 1.45, 500);
+
+    color: $color-text-muted;
+
+    &:empty {
+      display: none;
+    }
+
+    &[data-kind="success"] {
+      color: $color-success;
+    }
+
+    &[data-kind="error"] {
+      color: $color-error;
+    }
+  }
+
+  &[aria-busy="true"] {
+    cursor: progress;
+  }
+}
