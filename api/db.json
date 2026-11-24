@@ -1,370 +1,4 @@
 {
-  "test_items": [
-    {
-      "id": 1,
-      "title": "TestTitle1",
-      "category": "Test category",
-      "price": 1000
-    },
-    {
-      "id": 2,
-      "title": "TestTitle2",
-      "category": "Test category",
-      "price": 2000
-    },
-    {
-      "id": 3,
-      "title": "TestTitle3",
-      "category": "Test category",
-      "price": 3000
-    },
-    {
-      "id": 4,
-      "title": "TestTitle4",
-      "category": "Test category",
-      "price": 4000
-    },
-    {
-      "id": 5,
-      "title": "TestTitle5",
-      "category": "Test category",
-      "price": 5000
-    },
-    {
-      "id": 6,
-      "title": "TestTitle6",
-      "category": "Test category",
-      "price": 6000
-    },
-    {
-      "id": 7,
-      "title": "TestTitle7",
-      "category": "Test category",
-      "price": 7000
-    },
-    {
-      "id": 8,
-      "title": "TestTitle8",
-      "category": "Test category",
-      "price": 8000
-    }
-  ],
-  "t1_assets": [
-    {
-      "id": 1,
-      "symbol": "BTC",
-      "name": "Bitcoin",
-      "price": 64000,
-      "change24h": -0.8,
-      "marketCap": 1250000000000,
-      "featured": true
-    },
-    {
-      "id": 2,
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "price": 3200,
-      "change24h": 1.2,
-      "marketCap": 400000000000,
-      "featured": false
-    }
-  ],
-  "t1_transactions": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "type": "buy",
-      "qty": 0.01,
-      "price": 63000,
-      "date": "2025-08-15"
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "type": "sell",
-      "qty": 0.5,
-      "price": 3100,
-      "date": "2025-08-20"
-    }
-  ],
-  "t1_watchlist": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "userId": 1
-    }
-  ],
-  "t2_prompts": [
-    {
-      "id": 1,
-      "title": "SEO Blog Writer",
-      "price": 9,
-      "rating": 4.7,
-      "tags": [
-        "seo",
-        "blog"
-      ],
-      "authorId": 1,
-      "createdAt": "2025-07-10"
-    },
-    {
-      "id": 2,
-      "title": "Code Review Helper",
-      "price": 12,
-      "rating": 4.5,
-      "tags": [
-        "code",
-        "review"
-      ],
-      "authorId": 2,
-      "createdAt": "2025-07-20"
-    }
-  ],
-  "t2_authors": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "avatar": "alice.png"
-    },
-    {
-      "id": 2,
-      "name": "Bob",
-      "avatar": "bob.png"
-    }
-  ],
-  "t2_orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "promptIds": [
-        1
-      ],
-      "total": 9,
-      "date": "2025-08-01"
-    }
-  ],
-  "t2_reviews": [
-    {
-      "id": 1,
-      "promptId": 1,
-      "userId": 1,
-      "text": "Great!",
-      "rating": 5,
-      "date": "2025-08-02"
-    }
-  ],
-  "t3_projects": [
-    {
-      "id": 1,
-      "name": "Acme Website",
-      "clientId": 1,
-      "active": true
-    },
-    {
-      "id": 2,
-      "name": "Mobile App",
-      "clientId": 2,
-      "active": true
-    }
-  ],
-  "t3_timeEntries": [
-    {
-      "id": 1,
-      "projectId": 1,
-      "userId": 1,
-      "minutes": 90,
-      "note": "Landing page",
-      "date": "2025-08-21"
-    },
-    {
-      "id": 2,
-      "projectId": 2,
-      "userId": 1,
-      "minutes": 60,
-      "note": "Auth flow",
-      "date": "2025-08-22"
-    }
-  ],
-  "t3_clients": [
-    {
-      "id": 1,
-      "name": "Acme Inc."
-    },
-    {
-      "id": 2,
-      "name": "Globex"
-    }
-  ],
-  "t3_users": [
-    {
-      "id": 1,
-      "name": "Jane Doe",
-      "email": "jane@example.com"
-    }
-  ],
-  "t4_services": [
-    {
-      "id": 1,
-      "title": "Architecture Review",
-      "price": 1999
-    },
-    {
-      "id": 2,
-      "title": "Cloud Migration",
-      "price": 4999
-    }
-  ],
-  "t4_cases": [
-    {
-      "id": 1,
-      "serviceId": 1,
-      "title": "Monolith to Microservices",
-      "industry": "FinTech",
-      "rating": 4.8
-    },
-    {
-      "id": 2,
-      "serviceId": 2,
-      "title": "On-prem to AWS",
-      "industry": "E-commerce",
-      "rating": 4.6
-    }
-  ],
-  "t4_team": [
-    {
-      "id": 1,
-      "name": "Consultant A",
-      "role": "Solutions Architect"
-    },
-    {
-      "id": 2,
-      "name": "Consultant B",
-      "role": "Cloud Engineer"
-    }
-  ],
-  "t4_contacts": [
-    {
-      "id": 1,
-      "name": "Victor",
-      "email": "victor@example.com",
-      "message": "Need help",
-      "date": "2025-08-28"
-    }
-  ],
-  "t5_courses": [
-    {
-      "id": 1,
-      "title": "JS for Beginners",
-      "categoryId": 1,
-      "instructorId": 1,
-      "rating": 4.6,
-      "price": 29
-    },
-    {
-      "id": 2,
-      "title": "CSS Mastery",
-      "categoryId": 1,
-      "instructorId": 2,
-      "rating": 4.8,
-      "price": 19
-    }
-  ],
-  "t5_instructors": [
-    {
-      "id": 1,
-      "name": "John Smith"
-    },
-    {
-      "id": 2,
-      "name": "Mary Johnson"
-    }
-  ],
-  "t5_categories": [
-    {
-      "id": 1,
-      "name": "Web Development"
-    },
-    {
-      "id": 2,
-      "name": "Data Science"
-    }
-  ],
-  "t5_reviews": [
-    {
-      "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "text": "Nice course",
-      "rating": 5,
-      "date": "2025-08-15"
-    }
-  ],
-  "t5_enrollments": [
-    {
-      "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "date": "2025-08-16"
-    }
-  ],
-  "t6_articles": [
-    {
-      "id": 1,
-      "title": "New AI model",
-      "sourceId": 1,
-      "topicId": 1,
-      "date": "2025-09-01",
-      "tags": [
-        "ai",
-        "ml"
-      ],
-      "bookmarked": false
-    },
-    {
-      "id": 2,
-      "title": "Ethics in AI",
-      "sourceId": 2,
-      "topicId": 2,
-      "date": "2025-09-02",
-      "tags": [
-        "ethics"
-      ],
-      "bookmarked": true
-    }
-  ],
-  "t6_sources": [
-    {
-      "id": 1,
-      "name": "AI Times"
-    },
-    {
-      "id": 2,
-      "name": "Tech Daily"
-    }
-  ],
-  "t6_topics": [
-    {
-      "id": 1,
-      "name": "Models"
-    },
-    {
-      "id": 2,
-      "name": "Ethics"
-    }
-  ],
-  "t6_bookmarks": [
-    {
-      "id": 1,
-      "articleId": 2,
-      "userId": 1,
-      "date": "2025-09-03"
-    }
-  ],
   "t7_tools": [
     {
       "id": 1,
@@ -391,7 +25,9 @@
       "version": "1.4.0",
       "datePublished": "2024-01-15",
       "featured": 1,
-      "quickAccess": 1
+      "quickAccess": 1,
+      "likes": 512,
+      "local": true
     },
     {
       "id": 2,
@@ -417,7 +53,9 @@
       "stars": 8600,
       "version": "1.2.0",
       "datePublished": "2024-02-20",
-      "featured": 2
+      "featured": 2,
+      "likes": 431,
+      "local": true
     },
     {
       "id": 3,
@@ -444,7 +82,9 @@
       "version": "2.0.1",
       "datePublished": "2024-03-05",
       "featured": 3,
-      "quickAccess": 4
+      "quickAccess": 4,
+      "likes": 398,
+      "local": true
     },
     {
       "id": 4,
@@ -471,7 +111,9 @@
       "version": "1.1.0",
       "datePublished": "2024-04-11",
       "featured": 4,
-      "quickAccess": 5
+      "quickAccess": 5,
+      "likes": 287,
+      "local": true
     },
     {
       "id": 5,
@@ -497,7 +139,9 @@
       "version": "1.3.0",
       "datePublished": "2024-01-28",
       "featured": 5,
-      "quickAccess": 2
+      "quickAccess": 2,
+      "likes": 305,
+      "local": true
     },
     {
       "id": 6,
@@ -523,7 +167,9 @@
       "version": "1.0.2",
       "datePublished": "2024-05-02",
       "featured": 6,
-      "quickAccess": 3
+      "quickAccess": 3,
+      "likes": 164,
+      "local": true
     },
     {
       "id": 7,
@@ -547,7 +193,9 @@
       "status": "active",
       "stars": 6900,
       "version": "1.5.0",
-      "datePublished": "2024-02-09"
+      "datePublished": "2024-02-09",
+      "likes": 241,
+      "local": true
     },
     {
       "id": 8,
@@ -571,7 +219,9 @@
       "status": "active",
       "stars": 6100,
       "version": "1.6.0",
-      "datePublished": "2024-06-18"
+      "datePublished": "2024-06-18",
+      "likes": 198,
+      "local": true
     },
     {
       "id": 9,
@@ -596,7 +246,9 @@
       "status": "active",
       "stars": 5800,
       "version": "1.1.1",
-      "datePublished": "2024-03-22"
+      "datePublished": "2024-03-22",
+      "likes": 176,
+      "local": true
     },
     {
       "id": 10,
@@ -620,7 +272,9 @@
       "status": "active",
       "stars": 4300,
       "version": "1.0.0",
-      "datePublished": "2024-07-30"
+      "datePublished": "2024-07-30",
+      "likes": 122,
+      "local": true
     },
     {
       "id": 11,
@@ -645,7 +299,9 @@
       "status": "active",
       "stars": 4900,
       "version": "1.2.1",
-      "datePublished": "2024-04-25"
+      "datePublished": "2024-04-25",
+      "likes": 139,
+      "local": true
     },
     {
       "id": 12,
@@ -670,7 +326,647 @@
       "status": "active",
       "stars": 3800,
       "version": "0.9.0",
-      "datePublished": "2024-08-14"
+      "datePublished": "2024-08-14",
+      "likes": 97,
+      "local": true
+    },
+    {
+      "id": 13,
+      "slug": "xml-formatter",
+      "name": "XML Formatter & Validator",
+      "shortName": "XML Formatter",
+      "categoryId": 1,
+      "icon": "code",
+      "summary": "Pretty-print and validate XML documents with namespace-aware parsing.",
+      "description": "Indent, collapse, and validate XML against well-formedness rules with precise line and column diagnostics.",
+      "highlights": [
+        "Namespaces",
+        "XPath",
+        "Minify"
+      ],
+      "badges": [
+        "0.4ms",
+        "XML 1.0"
+      ],
+      "trait": "DOMParser",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 3900,
+      "version": "1.2.0",
+      "datePublished": "2024-09-03",
+      "likes": 88,
+      "local": true
+    },
+    {
+      "id": 14,
+      "slug": "html-beautifier",
+      "name": "HTML Beautifier",
+      "shortName": "HTML Beautifier",
+      "categoryId": 1,
+      "icon": "html",
+      "summary": "Clean up messy HTML markup with consistent indentation and attribute wrapping.",
+      "description": "Reformat minified or hand-written HTML, wrap long attribute lists, and preserve inline elements and pre blocks.",
+      "highlights": [
+        "Attribute wrap",
+        "Inline-aware"
+      ],
+      "badges": [
+        "0.5ms",
+        "HTML Living Std"
+      ],
+      "trait": "Void Elements",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 3400,
+      "version": "1.0.4",
+      "datePublished": "2024-10-17",
+      "likes": 71,
+      "local": true
+    },
+    {
+      "id": 15,
+      "slug": "css-minifier",
+      "name": "CSS Minifier & Prettifier",
+      "shortName": "CSS Minifier",
+      "categoryId": 1,
+      "icon": "compress",
+      "summary": "Shrink stylesheets for production or expand them back for reading.",
+      "description": "Strip comments and whitespace, merge duplicate selectors, and report the byte savings for every pass.",
+      "highlights": [
+        "Minify",
+        "Beautify",
+        "Savings report"
+      ],
+      "badges": [
+        "0.3ms",
+        "CSS Level 4"
+      ],
+      "trait": "Byte Diff",
+      "note": "Zero Upload",
+      "status": "active",
+      "stars": 2900,
+      "version": "1.1.0",
+      "datePublished": "2024-11-26",
+      "likes": 64,
+      "local": true
+    },
+    {
+      "id": 16,
+      "slug": "markdown-previewer",
+      "name": "Markdown Live Previewer",
+      "shortName": "Markdown Preview",
+      "categoryId": 1,
+      "icon": "markdown",
+      "summary": "Write Markdown and see sanitized HTML render side by side as you type.",
+      "description": "GitHub Flavored Markdown with tables, task lists, and fenced code, rendered through a sanitizer before display.",
+      "highlights": [
+        "GFM",
+        "Tables",
+        "Task lists"
+      ],
+      "badges": [
+        "Live Render",
+        "CommonMark"
+      ],
+      "trait": "Sanitized HTML",
+      "note": "Real-time Preview",
+      "status": "active",
+      "stars": 5600,
+      "version": "2.1.0",
+      "datePublished": "2025-01-09",
+      "likes": 233,
+      "local": true
+    },
+    {
+      "id": 17,
+      "slug": "graphql-formatter",
+      "name": "GraphQL Query Formatter",
+      "shortName": "GraphQL Formatter",
+      "categoryId": 1,
+      "icon": "account_tree",
+      "summary": "Format GraphQL queries and fetch schemas through endpoint introspection.",
+      "description": "Normalize query indentation, sort fields, and pull a schema from a remote endpoint to validate against it.",
+      "highlights": [
+        "Introspection",
+        "Fragments"
+      ],
+      "badges": [
+        "0.6ms",
+        "GraphQL Oct 2021"
+      ],
+      "trait": "Schema Aware",
+      "note": "Remote Introspection",
+      "status": "active",
+      "stars": 2300,
+      "version": "0.8.2",
+      "datePublished": "2025-03-14",
+      "likes": 52,
+      "local": false
+    },
+    {
+      "id": 18,
+      "slug": "js-beautifier",
+      "name": "JavaScript Beautifier",
+      "shortName": "JS Beautifier",
+      "categoryId": 1,
+      "icon": "javascript",
+      "summary": "Unminify JavaScript bundles into readable, consistently indented code.",
+      "description": "Restore line breaks and indentation in minified scripts, with options for brace style and quote preference.",
+      "highlights": [
+        "Unminify",
+        "Brace style"
+      ],
+      "badges": [
+        "0.7ms",
+        "ES2024"
+      ],
+      "trait": "Token Stream",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 4700,
+      "version": "1.3.2",
+      "datePublished": "2025-05-21",
+      "likes": 151,
+      "local": true
+    },
+    {
+      "id": 19,
+      "slug": "html-entities",
+      "name": "HTML Entity Encoder / Decoder",
+      "shortName": "HTML Entities",
+      "categoryId": 2,
+      "icon": "code_off",
+      "summary": "Escape and unescape HTML entities, named or numeric, in one click.",
+      "description": "Convert reserved characters to named, decimal, or hex entities and decode any entity back to plain text.",
+      "highlights": [
+        "Named",
+        "Decimal",
+        "Hex"
+      ],
+      "badges": [
+        "0.1ms",
+        "WHATWG"
+      ],
+      "trait": "2,231 Entities",
+      "note": "No Server Logs",
+      "status": "active",
+      "stars": 3100,
+      "version": "1.0.1",
+      "datePublished": "2024-09-12",
+      "likes": 74,
+      "local": true
+    },
+    {
+      "id": 20,
+      "slug": "hex-encoder",
+      "name": "Hex / ASCII Converter",
+      "shortName": "Hex Encoder",
+      "categoryId": 2,
+      "icon": "hexagon",
+      "summary": "Translate text to hexadecimal bytes and back with selectable encodings.",
+      "description": "Encode strings to hex dumps with configurable separators and decode byte sequences in UTF-8 or Latin-1.",
+      "highlights": [
+        "UTF-8",
+        "Latin-1",
+        "Hex dump"
+      ],
+      "badges": [
+        "0.1ms",
+        "TextEncoder"
+      ],
+      "trait": "Byte Groups",
+      "note": "Zero Upload",
+      "status": "active",
+      "stars": 2100,
+      "version": "1.0.0",
+      "datePublished": "2024-12-04",
+      "likes": 45,
+      "local": true
+    },
+    {
+      "id": 21,
+      "slug": "unicode-escape",
+      "name": "Unicode Escape Tool",
+      "shortName": "Unicode Escape",
+      "categoryId": 2,
+      "icon": "translate",
+      "summary": "Escape non-ASCII characters as \\u sequences for code and JSON.",
+      "description": "Convert text to JavaScript, JSON, CSS, or Python escape sequences, including astral-plane surrogate pairs.",
+      "highlights": [
+        "\\u escapes",
+        "Surrogates",
+        "CSS escapes"
+      ],
+      "badges": [
+        "0.1ms",
+        "Unicode 15"
+      ],
+      "trait": "Code Points",
+      "note": "No Server Logs",
+      "status": "active",
+      "stars": 1800,
+      "version": "1.1.0",
+      "datePublished": "2025-02-18",
+      "likes": 39,
+      "local": true
+    },
+    {
+      "id": 22,
+      "slug": "punycode",
+      "name": "Punycode Converter",
+      "shortName": "Punycode",
+      "categoryId": 2,
+      "icon": "language",
+      "summary": "Convert internationalized domain names to ASCII-compatible encoding.",
+      "description": "Encode Unicode domains to xn-- labels and decode them back, validating each label against IDNA rules.",
+      "highlights": [
+        "IDNA 2008",
+        "Labels"
+      ],
+      "badges": [
+        "0.05ms",
+        "RFC 3492"
+      ],
+      "trait": "IDN Ready",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 1200,
+      "version": "1.0.0",
+      "datePublished": "2025-04-02",
+      "likes": 27,
+      "local": true
+    },
+    {
+      "id": 23,
+      "slug": "rot13-caesar",
+      "name": "ROT13 & Caesar Cipher",
+      "shortName": "Caesar Cipher",
+      "categoryId": 2,
+      "icon": "lock",
+      "summary": "Shift letters with ROT13 or any Caesar offset for quick obfuscation.",
+      "description": "Apply ROT13, ROT47, or a custom Caesar shift and brute-force all 25 offsets to decode unknown text.",
+      "highlights": [
+        "ROT13",
+        "ROT47",
+        "Brute force"
+      ],
+      "badges": [
+        "0.02ms",
+        "Classic"
+      ],
+      "trait": "All Offsets",
+      "note": "Zero Upload",
+      "status": "active",
+      "stars": 950,
+      "version": "1.0.0",
+      "datePublished": "2025-06-11",
+      "likes": 33,
+      "local": true
+    },
+    {
+      "id": 24,
+      "slug": "image-base64",
+      "name": "Image to Data URI",
+      "shortName": "Image to Base64",
+      "categoryId": 2,
+      "icon": "image",
+      "summary": "Turn images into Base64 data URIs ready for CSS or HTML embedding.",
+      "description": "Drop a file or paste an image URL to get a data URI, CSS background rule, and an img tag with size stats.",
+      "highlights": [
+        "Drag & Drop",
+        "CSS output",
+        "URL fetch"
+      ],
+      "badges": [
+        "0.3ms",
+        "RFC 2397"
+      ],
+      "trait": "Size Stats",
+      "note": "Remote URL Fetch",
+      "status": "active",
+      "stars": 3300,
+      "version": "1.2.0",
+      "datePublished": "2025-08-27",
+      "likes": 118,
+      "local": false
+    },
+    {
+      "id": 25,
+      "slug": "csv-json",
+      "name": "CSV to JSON Converter",
+      "shortName": "CSV to JSON",
+      "categoryId": 3,
+      "icon": "table_chart",
+      "summary": "Convert CSV tables to JSON arrays and back with delimiter detection.",
+      "description": "Parse quoted fields, custom delimiters, and header rows, then export as array of objects or array of arrays.",
+      "highlights": [
+        "Auto delimiter",
+        "Headers",
+        "Bidirectional"
+      ],
+      "badges": [
+        "0.5ms",
+        "RFC 4180"
+      ],
+      "trait": "Streaming Parser",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 5100,
+      "version": "1.4.1",
+      "datePublished": "2024-09-25",
+      "likes": 207,
+      "local": true
+    },
+    {
+      "id": 26,
+      "slug": "color-converter",
+      "name": "Color Format Converter",
+      "shortName": "Color Converter",
+      "categoryId": 3,
+      "icon": "palette",
+      "summary": "Convert colors between HEX, RGB, HSL, and OKLCH with a live swatch.",
+      "description": "Translate any CSS color across formats, check WCAG contrast against a background, and copy ready CSS values.",
+      "highlights": [
+        "HEX",
+        "HSL",
+        "OKLCH"
+      ],
+      "badges": [
+        "0.05ms",
+        "CSS Color 4"
+      ],
+      "trait": "Contrast Check",
+      "note": "Live Swatch",
+      "status": "active",
+      "stars": 6400,
+      "version": "2.0.0",
+      "datePublished": "2024-11-08",
+      "likes": 289,
+      "local": true
+    },
+    {
+      "id": 27,
+      "slug": "number-base",
+      "name": "Number Base Converter",
+      "shortName": "Base Converter",
+      "categoryId": 3,
+      "icon": "calculate",
+      "summary": "Convert integers between binary, octal, decimal, and hexadecimal.",
+      "description": "Handle arbitrary-precision integers with BigInt, signed two's complement views, and bit-group formatting.",
+      "highlights": [
+        "BigInt",
+        "Two's complement"
+      ],
+      "badges": [
+        "0.02ms",
+        "Base 2–36"
+      ],
+      "trait": "Bit Groups",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 2700,
+      "version": "1.1.0",
+      "datePublished": "2025-01-30",
+      "likes": 61,
+      "local": true
+    },
+    {
+      "id": 28,
+      "slug": "case-converter",
+      "name": "Text Case Converter",
+      "shortName": "Case Converter",
+      "categoryId": 3,
+      "icon": "text_fields",
+      "summary": "Switch identifiers between camelCase, snake_case, kebab-case, and more.",
+      "description": "Convert text or lists of identifiers between eight naming conventions with acronym-aware word splitting.",
+      "highlights": [
+        "camelCase",
+        "snake_case",
+        "kebab-case"
+      ],
+      "badges": [
+        "0.01ms",
+        "8 Styles"
+      ],
+      "trait": "Acronym Aware",
+      "note": "Zero Upload",
+      "status": "active",
+      "stars": 3600,
+      "version": "1.2.0",
+      "datePublished": "2025-04-23",
+      "likes": 142,
+      "local": true
+    },
+    {
+      "id": 29,
+      "slug": "toml-json",
+      "name": "TOML to JSON Converter",
+      "shortName": "TOML to JSON",
+      "categoryId": 3,
+      "icon": "settings",
+      "summary": "Convert TOML configuration files to JSON and back.",
+      "description": "Parse TOML 1.0 tables, inline tables, and arrays of tables with typed dates preserved in the JSON output.",
+      "highlights": [
+        "TOML 1.0",
+        "Typed dates"
+      ],
+      "badges": [
+        "0.4ms",
+        "TOML 1.0"
+      ],
+      "trait": "Bidirectional",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 1500,
+      "version": "0.9.1",
+      "datePublished": "2025-07-15",
+      "likes": 36,
+      "local": true
+    },
+    {
+      "id": 30,
+      "slug": "px-rem",
+      "name": "PX to REM Converter",
+      "shortName": "PX to REM",
+      "categoryId": 3,
+      "icon": "straighten",
+      "summary": "Convert pixel values to rem and em units based on any root font size.",
+      "description": "Batch-convert pixel values in pasted CSS to rem or em with a configurable base and rounding precision.",
+      "highlights": [
+        "Batch CSS",
+        "Custom base"
+      ],
+      "badges": [
+        "0.01ms",
+        "CSS Values 4"
+      ],
+      "trait": "Batch Mode",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 2500,
+      "version": "1.0.3",
+      "datePublished": "2025-09-30",
+      "likes": 83,
+      "local": true
+    },
+    {
+      "id": 31,
+      "slug": "lorem-ipsum",
+      "name": "Lorem Ipsum Generator",
+      "shortName": "Lorem Ipsum",
+      "categoryId": 4,
+      "icon": "notes",
+      "summary": "Generate placeholder paragraphs, sentences, or words for mockups.",
+      "description": "Produce lorem ipsum by paragraph, sentence, or word count, optionally wrapped in HTML tags for templates.",
+      "highlights": [
+        "Paragraphs",
+        "HTML wrap"
+      ],
+      "badges": [
+        "0.05ms",
+        "Classic Latin"
+      ],
+      "trait": "Seeded Output",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 4100,
+      "version": "1.0.0",
+      "datePublished": "2024-10-02",
+      "likes": 96,
+      "local": true
+    },
+    {
+      "id": 32,
+      "slug": "gradient-generator",
+      "name": "CSS Gradient Generator",
+      "shortName": "Gradient Generator",
+      "categoryId": 4,
+      "icon": "gradient",
+      "summary": "Design linear, radial, and conic gradients with a visual stop editor.",
+      "description": "Drag color stops, set angles and interpolation spaces, and export CSS with OKLCH fallbacks.",
+      "highlights": [
+        "Linear",
+        "Radial",
+        "Conic"
+      ],
+      "badges": [
+        "Live Canvas",
+        "CSS Images 4"
+      ],
+      "trait": "Stop Editor",
+      "note": "Interactive Preview",
+      "status": "active",
+      "stars": 5300,
+      "version": "1.5.0",
+      "datePublished": "2025-02-06",
+      "likes": 214,
+      "local": true
+    },
+    {
+      "id": 33,
+      "slug": "mock-data-generator",
+      "name": "Mock Data Generator",
+      "shortName": "Mock Data",
+      "categoryId": 4,
+      "icon": "dataset",
+      "summary": "Generate realistic fake records as JSON, CSV, or SQL inserts.",
+      "description": "Define a schema of field types, pick a locale fetched on demand, and export up to 10,000 seeded rows.",
+      "highlights": [
+        "JSON",
+        "CSV",
+        "SQL"
+      ],
+      "badges": [
+        "10k rows",
+        "Seeded"
+      ],
+      "trait": "Schema Builder",
+      "note": "Locale Packs Fetched",
+      "status": "active",
+      "stars": 4500,
+      "version": "1.3.0",
+      "datePublished": "2025-05-08",
+      "likes": 167,
+      "local": false
+    },
+    {
+      "id": 34,
+      "slug": "slug-generator",
+      "name": "URL Slug Generator",
+      "shortName": "Slug Generator",
+      "categoryId": 4,
+      "icon": "short_text",
+      "summary": "Turn titles into clean, URL-safe slugs with transliteration.",
+      "description": "Lowercase, transliterate Cyrillic and accented characters, strip stop words, and limit slug length.",
+      "highlights": [
+        "Transliterate",
+        "Stop words"
+      ],
+      "badges": [
+        "0.01ms",
+        "RFC 3986"
+      ],
+      "trait": "Cyrillic Ready",
+      "note": "Zero Upload",
+      "status": "active",
+      "stars": 1900,
+      "version": "1.0.2",
+      "datePublished": "2025-07-01",
+      "likes": 58,
+      "local": true
+    },
+    {
+      "id": 35,
+      "slug": "favicon-generator",
+      "name": "Favicon Generator",
+      "shortName": "Favicon Generator",
+      "categoryId": 4,
+      "icon": "star",
+      "summary": "Create a complete favicon set from an emoji, letter, or image.",
+      "description": "Render every required icon size, an SVG favicon, and the web manifest snippet, packaged as a zip.",
+      "highlights": [
+        "SVG",
+        "Manifest",
+        "ZIP"
+      ],
+      "badges": [
+        "8 sizes",
+        "PWA Ready"
+      ],
+      "trait": "Canvas Render",
+      "note": "Offline Ready",
+      "status": "active",
+      "stars": 3700,
+      "version": "1.1.0",
+      "datePublished": "2025-10-14",
+      "likes": 124,
+      "local": true
+    },
+    {
+      "id": 36,
+      "slug": "gitignore-generator",
+      "name": ".gitignore Generator",
+      "shortName": "Gitignore",
+      "categoryId": 4,
+      "icon": "visibility_off",
+      "summary": "Combine .gitignore templates for languages, frameworks, and editors.",
+      "description": "Search and merge community templates pulled from GitHub, deduplicating rules and grouping them by source.",
+      "highlights": [
+        "500+ templates",
+        "Merge"
+      ],
+      "badges": [
+        "GitHub API",
+        "Deduped"
+      ],
+      "trait": "Template Search",
+      "note": "Fetches Templates",
+      "status": "active",
+      "stars": 6800,
+      "version": "2.0.2",
+      "datePublished": "2026-01-20",
+      "likes": 302,
+      "local": false
     }
   ],
   "t7_categories": [
@@ -863,176 +1159,343 @@
       "title": "Responsive grid",
       "language": "css",
       "code": "display: grid;\ngrid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\ngap: 1rem;"
-    }
-  ],
-  "t8_markets": [
-    {
-      "id": 1,
-      "name": "Spot"
     },
     {
-      "id": 2,
-      "name": "Futures"
-    }
-  ],
-  "t8_pairs": [
-    {
-      "id": 1,
-      "marketId": 1,
-      "symbol": "BTC/USDT",
-      "price": 64000,
-      "change24h": -0.6
+      "id": 25,
+      "toolId": 13,
+      "title": "Parse XML",
+      "language": "js",
+      "code": "new DOMParser().parseFromString(xml, 'application/xml')"
     },
     {
-      "id": 2,
-      "marketId": 1,
-      "symbol": "ETH/USDT",
-      "price": 3200,
-      "change24h": 1.1
-    }
-  ],
-  "t8_orders": [
-    {
-      "id": 1,
-      "pairId": 1,
-      "side": "buy",
-      "qty": 0.002,
-      "price": 63500,
-      "status": "filled",
-      "date": "2025-09-04"
+      "id": 26,
+      "toolId": 13,
+      "title": "Serialize",
+      "language": "js",
+      "code": "new XMLSerializer().serializeToString(doc)"
     },
     {
-      "id": 2,
-      "pairId": 2,
-      "side": "sell",
-      "qty": 0.1,
-      "price": 3250,
-      "status": "open",
-      "date": "2025-09-05"
-    }
-  ],
-  "t8_balances": [
-    {
-      "id": 1,
-      "asset": "USDT",
-      "amount": 1000,
-      "userId": 1
+      "id": 27,
+      "toolId": 14,
+      "title": "Parse fragment",
+      "language": "js",
+      "code": "document.createRange().createContextualFragment(html)"
     },
     {
-      "id": 2,
-      "asset": "BTC",
-      "amount": 0.01,
-      "userId": 1
-    }
-  ],
-  "t8_trades": [
-    {
-      "id": 1,
-      "orderId": 1,
-      "pairId": 1,
-      "price": 63500,
-      "qty": 0.002,
-      "date": "2025-09-04"
-    }
-  ],
-  "t9_jobs": [
-    {
-      "id": 1,
-      "title": "Frontend Developer",
-      "companyId": 1,
-      "location": "Remote",
-      "salary": 3000,
-      "tags": [
-        "react",
-        "css"
-      ],
-      "date": "2025-08-29"
+      "id": 28,
+      "toolId": 14,
+      "title": "Void check",
+      "language": "js",
+      "code": "['br', 'img', 'input'].includes(tag)"
     },
     {
-      "id": 2,
-      "title": "Backend Engineer",
-      "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
-      "tags": [
-        "node",
-        "db"
-      ],
-      "date": "2025-08-30"
-    }
-  ],
-  "t9_companies": [
-    {
-      "id": 1,
-      "name": "Startly"
+      "id": 29,
+      "toolId": 15,
+      "title": "Strip comments",
+      "language": "js",
+      "code": "css.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '')"
     },
     {
-      "id": 2,
-      "name": "TechNova"
-    }
-  ],
-  "t9_applications": [
-    {
-      "id": 1,
-      "jobId": 1,
-      "name": "Jane",
-      "email": "jane@example.com",
-      "cvUrl": "#",
-      "date": "2025-09-01"
-    }
-  ],
-  "t10_recipes": [
-    {
-      "id": 1,
-      "title": "Pasta Primavera",
-      "time": 25,
-      "calories": 520,
-      "tagIds": [
-        1
-      ],
-      "date": "2025-08-10"
+      "id": 30,
+      "toolId": 15,
+      "title": "Collapse spaces",
+      "language": "js",
+      "code": "css.replace(/\\s+/g, ' ')"
     },
     {
-      "id": 2,
-      "title": "Chicken Salad",
-      "time": 15,
-      "calories": 320,
-      "tagIds": [
-        2
-      ],
-      "date": "2025-08-11"
-    }
-  ],
-  "t10_ingredients": [
-    {
-      "id": 1,
-      "name": "Pasta"
+      "id": 31,
+      "toolId": 16,
+      "title": "Heading",
+      "language": "md",
+      "code": "## Section title"
     },
     {
-      "id": 2,
-      "name": "Chicken"
+      "id": 32,
+      "toolId": 16,
+      "title": "Task list",
+      "language": "md",
+      "code": "- [x] Done\n- [ ] Todo"
     },
     {
-      "id": 3,
-      "name": "Tomato"
-    }
-  ],
-  "t10_tags": [
-    {
-      "id": 1,
-      "name": "vegetarian"
+      "id": 33,
+      "toolId": 17,
+      "title": "Query",
+      "language": "graphql",
+      "code": "query { tool(id: 1) { name stars } }"
     },
     {
-      "id": 2,
-      "name": "keto"
+      "id": 34,
+      "toolId": 17,
+      "title": "Introspection",
+      "language": "graphql",
+      "code": "{ __schema { types { name } } }"
+    },
+    {
+      "id": 35,
+      "toolId": 18,
+      "title": "Indent",
+      "language": "js",
+      "code": "lines.map((l, i) => '  '.repeat(depth[i]) + l)"
+    },
+    {
+      "id": 36,
+      "toolId": 18,
+      "title": "Format with Prettier",
+      "language": "bash",
+      "code": "npx prettier --write bundle.js"
+    },
+    {
+      "id": 37,
+      "toolId": 19,
+      "title": "Escape",
+      "language": "js",
+      "code": "s.replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`)"
+    },
+    {
+      "id": 38,
+      "toolId": 19,
+      "title": "Decode",
+      "language": "js",
+      "code": "new DOMParser().parseFromString(s, 'text/html').body.textContent"
+    },
+    {
+      "id": 39,
+      "toolId": 20,
+      "title": "To hex",
+      "language": "js",
+      "code": "[...new TextEncoder().encode(s)].map((b) => b.toString(16).padStart(2, '0')).join(' ')"
+    },
+    {
+      "id": 40,
+      "toolId": 20,
+      "title": "From hex",
+      "language": "js",
+      "code": "new TextDecoder().decode(Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16)))"
+    },
+    {
+      "id": 41,
+      "toolId": 21,
+      "title": "Escape",
+      "language": "js",
+      "code": "[...s].map((c) => '\\\\u' + c.codePointAt(0).toString(16).padStart(4, '0')).join('')"
+    },
+    {
+      "id": 42,
+      "toolId": 21,
+      "title": "Python",
+      "language": "python",
+      "code": "s.encode('unicode_escape')"
+    },
+    {
+      "id": 43,
+      "toolId": 22,
+      "title": "Encode domain",
+      "language": "js",
+      "code": "new URL('https://мій.укр').hostname"
+    },
+    {
+      "id": 44,
+      "toolId": 22,
+      "title": "Node",
+      "language": "js",
+      "code": "require('node:url').domainToASCII('münchen.de')"
+    },
+    {
+      "id": 45,
+      "toolId": 23,
+      "title": "ROT13",
+      "language": "js",
+      "code": "s.replace(/[a-z]/gi, (c) => String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26))"
+    },
+    {
+      "id": 46,
+      "toolId": 23,
+      "title": "Shell",
+      "language": "bash",
+      "code": "echo 'Hello' | tr 'A-Za-z' 'N-ZA-Mn-za-m'"
+    },
+    {
+      "id": 47,
+      "toolId": 24,
+      "title": "Read file",
+      "language": "js",
+      "code": "const reader = new FileReader(); reader.readAsDataURL(file);"
+    },
+    {
+      "id": 48,
+      "toolId": 24,
+      "title": "CSS",
+      "language": "css",
+      "code": "background-image: url(data:image/png;base64,iVBOR...);"
+    },
+    {
+      "id": 49,
+      "toolId": 25,
+      "title": "Split rows",
+      "language": "js",
+      "code": "csv.trim().split(/\\r?\\n/).map((r) => r.split(','))"
+    },
+    {
+      "id": 50,
+      "toolId": 25,
+      "title": "Python",
+      "language": "python",
+      "code": "list(csv.DictReader(open('data.csv')))"
+    },
+    {
+      "id": 51,
+      "toolId": 26,
+      "title": "HEX to RGB",
+      "language": "js",
+      "code": "hex.match(/\\w\\w/g).map((h) => parseInt(h, 16))"
+    },
+    {
+      "id": 52,
+      "toolId": 26,
+      "title": "OKLCH",
+      "language": "css",
+      "code": "color: oklch(70% 0.15 250);"
+    },
+    {
+      "id": 53,
+      "toolId": 27,
+      "title": "To binary",
+      "language": "js",
+      "code": "(255).toString(2)"
+    },
+    {
+      "id": 54,
+      "toolId": 27,
+      "title": "BigInt hex",
+      "language": "js",
+      "code": "BigInt('0xffffffffffffffff').toString(10)"
+    },
+    {
+      "id": 55,
+      "toolId": 28,
+      "title": "camelCase",
+      "language": "js",
+      "code": "s.replace(/[-_\\s]+(.)/g, (_, c) => c.toUpperCase())"
+    },
+    {
+      "id": 56,
+      "toolId": 28,
+      "title": "kebab-case",
+      "language": "js",
+      "code": "s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()"
+    },
+    {
+      "id": 57,
+      "toolId": 29,
+      "title": "Table",
+      "language": "toml",
+      "code": "[server]\nport = 8080"
+    },
+    {
+      "id": 58,
+      "toolId": 29,
+      "title": "Array of tables",
+      "language": "toml",
+      "code": "[[tools]]\nname = \"json\""
+    },
+    {
+      "id": 59,
+      "toolId": 30,
+      "title": "Convert",
+      "language": "js",
+      "code": "const rem = (px, base = 16) => `${px / base}rem`;"
+    },
+    {
+      "id": 60,
+      "toolId": 30,
+      "title": "SCSS",
+      "language": "scss",
+      "code": "@function rem($px) { @return math.div($px, 16px) * 1rem; }"
+    },
+    {
+      "id": 61,
+      "toolId": 31,
+      "title": "Words",
+      "language": "js",
+      "code": "words.slice(0, n).join(' ')"
+    },
+    {
+      "id": 62,
+      "toolId": 31,
+      "title": "Emmet",
+      "language": "html",
+      "code": "p*3>lorem20"
+    },
+    {
+      "id": 63,
+      "toolId": 32,
+      "title": "Linear",
+      "language": "css",
+      "code": "background: linear-gradient(135deg, #6366f1, #22d3ee);"
+    },
+    {
+      "id": 64,
+      "toolId": 32,
+      "title": "Conic",
+      "language": "css",
+      "code": "background: conic-gradient(from 90deg, red, yellow, red);"
+    },
+    {
+      "id": 65,
+      "toolId": 33,
+      "title": "Faker",
+      "language": "js",
+      "code": "faker.person.fullName()"
+    },
+    {
+      "id": 66,
+      "toolId": 33,
+      "title": "SQL insert",
+      "language": "sql",
+      "code": "INSERT INTO users (name) VALUES ('Ada');"
+    },
+    {
+      "id": 67,
+      "toolId": 34,
+      "title": "Slugify",
+      "language": "js",
+      "code": "s.toLowerCase().normalize('NFKD').replace(/[^\\w]+/g, '-').replace(/^-|-$/g, '')"
+    },
+    {
+      "id": 68,
+      "toolId": 34,
+      "title": "Intl segmenter",
+      "language": "js",
+      "code": "new Intl.Segmenter('en', { granularity: 'word' })"
+    },
+    {
+      "id": 69,
+      "toolId": 35,
+      "title": "SVG favicon",
+      "language": "html",
+      "code": "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">"
+    },
+    {
+      "id": 70,
+      "toolId": 35,
+      "title": "Emoji SVG",
+      "language": "html",
+      "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><text y=\".9em\" font-size=\"90\">⚡</text></svg>"
+    },
+    {
+      "id": 71,
+      "toolId": 36,
+      "title": "Node",
+      "language": "gitignore",
+      "code": "node_modules/\ndist/\n.env"
+    },
+    {
+      "id": 72,
+      "toolId": 36,
+      "title": "API",
+      "language": "bash",
+      "code": "curl -s https://api.github.com/gitignore/templates/Node"
     }
   ],
-  "t10_favorites": [
-    {
-      "id": 1,
-      "recipeId": 2,
-      "userId": 1,
-      "date": "2025-08-12"
-    }
-  ]
+  "t7_suggestions": []
 }
