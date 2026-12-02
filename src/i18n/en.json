@@ -416,5 +416,29 @@
       "number": "Enter a whole number.",
       "invalid": "This value is not valid."
     }
+  },
+  "details": {
+    "back": "Back to catalog",
+    "workspace": "Open workspace",
+    "about": "About this tool",
+    "snippets": "Code snippets",
+    "noSnippets": "No snippets for this tool yet.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "error": "Could not load this tool",
+    "local": "In your browser",
+    "network": "Uses the network",
+    "facts": {
+      "version": "Version",
+      "released": "Released",
+      "stars": "Stars",
+      "likes": "Likes",
+      "runs": "Runs"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not match any tool or section."
   }
 }

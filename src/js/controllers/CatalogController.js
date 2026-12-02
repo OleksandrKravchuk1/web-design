@@ -13,6 +13,9 @@ export class CatalogController {
     this.t = t;
     this.state = readState();
     this.request = null;
+    this.active = false;
+    this.stale = true;
+    this.categoriesLoaded = false;
 
     const $ = (selector) => root.querySelector(selector);
     this.region = $("[data-catalog]");
@@ -21,7 +24,7 @@ export class CatalogController {
 
     this.list = new ListView(
       { region: this.region, list: $("[data-catalog-list]"), empty: $("[data-catalog-empty]"), error: $("[data-catalog-error]") },
-      { t, onRetry: () => this.load() },
+      { t, toolUrl: (tool) => `#/item/${tool.id}`, onRetry: () => this.load() },
     );
     this.filters = new FiltersView($("[data-catalog-filters]"), { onChange: (patch) => this.update(patch) });
     this.paginator = new Paginator($("[data-catalog-pagination]"), { t, onChange: (page) => this.goToPage(page) });
@@ -33,14 +36,39 @@ export class CatalogController {
   mount() {
     writeState(this.state, { replace: true });
     this.filters.sync(this.state);
-    this.loadCategories();
-    this.load();
 
     window.addEventListener("popstate", () => {
-      this.state = readState();
+      const next = readState();
+      if (Object.keys(next).every((key) => next[key] === this.state[key])) {
+        return;
+      }
+      this.state = next;
       this.filters.sync(this.state);
-      this.load();
+      if (this.active) {
+        this.load();
+      } else {
+        this.stale = true;
+      }
     });
+  }
+
+  show() {
+    this.active = true;
+    if (!this.categoriesLoaded) {
+      this.loadCategories();
+    }
+    if (this.stale) {
+      this.load();
+    }
+  }
+
+  hide() {
+    this.active = false;
+  }
+
+  focus(openedId) {
+    const link = openedId ? this.region.querySelector(`a[href="#/item/${openedId}"]`) : null;
+    (link ?? this.region).focus({ preventScroll: true });
   }
 
   update(patch, { keepPage = false, replace = false } = {}) {
@@ -68,13 +96,17 @@ export class CatalogController {
   }
 
   async loadCategories() {
+    this.categoriesLoaded = true;
     try {
       const [categories, counts] = await Promise.all([this.service.getCategories(), this.service.getCategoryCounts()]);
       this.filters.renderCategories(categories, counts);
-    } catch {}
+    } catch {
+      this.categoriesLoaded = false;
+    }
   }
 
   async load() {
+    this.stale = false;
     this.request?.abort();
     const request = new AbortController();
     this.request = request;
@@ -100,6 +132,7 @@ export class CatalogController {
       if (error.isCanceled || request !== this.request) {
         return;
       }
+      this.stale = true;
       this.list.renderError(error.message);
       this.paginator.render({ page: 1, total: 0, limit: state.limit });
       this.renderCount(0, 0);
