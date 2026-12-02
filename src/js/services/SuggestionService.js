@@ -1,11 +1,13 @@
 import { http } from "../api/http.js";
 import { endpoints } from "../api/endpoints.js";
+import { requestCache } from "../api/cache.js";
 
 const trimmed = (value) => (typeof value === "string" ? value.trim() : value);
 
 export class SuggestionService {
-  constructor(client = http, { resource = endpoints.suggestions } = {}) {
+  constructor(client = http, { resource = endpoints.suggestions, cache = requestCache } = {}) {
     this.client = client;
+    this.cache = cache;
     this.resource = resource;
   }
 
@@ -27,6 +29,7 @@ export class SuggestionService {
 
   async create(values) {
     const { data } = await this.client.post(this.resource, this.toRecord(values));
+    this.cache.invalidate(this.resource);
     return data;
   }
 }

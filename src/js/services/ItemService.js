@@ -1,5 +1,6 @@
 import { http, HttpError } from "../api/http.js";
 import { endpoints } from "../api/endpoints.js";
+import { RequestCache, requestCache } from "../api/cache.js";
 
 export const SORTS = {
   popular: { field: "stars", order: "desc" },
@@ -11,23 +12,31 @@ export const SORTS = {
 export const DEFAULT_SORT = "popular";
 
 export class ItemService {
-  constructor(client = http, { resource = endpoints.tools, categoriesResource = endpoints.categories } = {}) {
+  constructor(client = http, { resource = endpoints.tools, categoriesResource = endpoints.categories, cache = requestCache } = {}) {
     this.client = client;
+    this.cache = cache;
     this.resource = resource;
     this.categoriesResource = categoriesResource;
     this.categoriesRequest = null;
   }
 
-  getCategories() {
-    if (!this.categoriesRequest) {
-      this.categoriesRequest = this.client
-        .get(this.categoriesResource)
-        .then(({ data }) => data)
-        .catch((error) => {
-          this.categoriesRequest = null;
-          throw error;
-        });
+  async fetch(url, params = {}, { signal } = {}) {
+    const key = RequestCache.key(url, params);
+    const cached = this.cache.get(key);
+    if (cached) {
+      return cached;
     }
+    const { version } = this.cache;
+    const response = await this.client.get(url, { params, signal });
+    const value = { data: response.data, total: Number(response.headers["x-total-count"] ?? 0) };
+    this.cache.set(key, value, version);
+    return value;
+  }
+
+  getCategories() {
+    this.categoriesRequest ??= this.fetch(this.categoriesResource)
+      .then(({ data }) => data)
+      .finally(() => (this.categoriesRequest = null));
     return this.categoriesRequest;
   }
 
@@ -48,14 +57,13 @@ export class ItemService {
       params.local = true;
     }
 
-    const [response, allCategories] = await Promise.all([
-      this.client.get(this.resource, { params, signal }),
+    const [{ data, total }, allCategories] = await Promise.all([
+      this.fetch(this.resource, params, { signal }),
       categoriesRequest,
     ]);
-    const total = Number(response.headers["x-total-count"] ?? response.data.length);
 
     return {
-      items: response.data.map((tool) => this.withCategory(tool, allCategories)),
+      items: data.map((tool) => this.withCategory(tool, allCategories)),
       total,
       page,
       limit,
@@ -65,10 +73,7 @@ export class ItemService {
 
   async getCategoryCounts() {
     const categories = await this.getCategories();
-    const count = async (params) => {
-      const response = await this.client.get(this.resource, { params: { ...params, _page: 1, _limit: 1 } });
-      return Number(response.headers["x-total-count"] ?? 0);
-    };
+    const count = async (params) => (await this.fetch(this.resource, { ...params, _page: 1, _limit: 1 })).total;
     const [all, ...perCategory] = await Promise.all([
       count({}),
       ...categories.map((category) => count({ categoryId: category.id })),
@@ -81,15 +86,15 @@ export class ItemService {
 
   async getById(id, { signal } = {}) {
     const [{ data: tool }, { data: snippets }, categories] = await Promise.all([
-      this.client.get(`${this.resource}/${id}`, { signal }),
-      this.client.get(`${this.resource}/${id}/snippets`, { signal }),
+      this.fetch(`${this.resource}/${id}`, {}, { signal }),
+      this.fetch(`${this.resource}/${id}/snippets`, {}, { signal }),
       this.getCategories(),
     ]);
     return { ...this.withCategory(tool, categories), snippets };
   }
 
   async getBySlug(slug, { signal } = {}) {
-    const { data } = await this.client.get(this.resource, { params: { slug }, signal });
+    const { data } = await this.fetch(this.resource, { slug }, { signal });
     if (!data.length) {
       throw new HttpError("Not found", { kind: "http", status: 404 });
     }
@@ -98,6 +103,7 @@ export class ItemService {
 
   async setLikes(id, likes) {
     const { data } = await this.client.patch(`${this.resource}/${id}`, { likes });
+    this.cache.invalidate(this.resource);
     return data;
   }
 
