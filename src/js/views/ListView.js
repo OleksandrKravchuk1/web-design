@@ -1,11 +1,12 @@
 import { h } from "../utils/dom.js";
 
 export class ListView {
-  constructor({ region, list, empty, error }, { t, toolUrl, onRetry } = {}) {
+  constructor({ region, list, empty, error }, { t, toolUrl, likeButton, onRetry } = {}) {
     this.region = region;
     this.list = list;
     this.empty = empty;
     this.error = error;
+    this.likeButton = likeButton;
     this.t = t ?? ((key) => key);
     this.toolUrl = toolUrl ?? ((tool) => `./tool.html?tool=${encodeURIComponent(tool.slug)}`);
 
@@ -74,7 +75,10 @@ export class ListView {
         ]),
         h("footer", { className: "dt-tool-card__footer" }, [
           h("p", { className: "dt-tool-card__note" }, tool.note),
-          h("a", { className: `dt-button ${highlight ? "dt-button--accent" : "dt-button--secondary"}`, href: this.toolUrl(tool), "aria-describedby": titleId }, this.t("tool.launch")),
+          h("div", { className: "dt-tool-card__actions" }, [
+            this.likeButton?.(tool),
+            h("a", { className: `dt-button ${highlight ? "dt-button--accent" : "dt-button--secondary"}`, href: this.toolUrl(tool), "aria-describedby": titleId }, this.t("tool.launch")),
+          ]),
         ]),
       ],
     );

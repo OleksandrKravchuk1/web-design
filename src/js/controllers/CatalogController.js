@@ -7,7 +7,7 @@ const VIEW_KEY = "dt-catalog-view";
 const MAX_SKELETONS = 9;
 
 export class CatalogController {
-  constructor(root, { service, t }) {
+  constructor(root, { service, t, likeButton }) {
     this.root = root;
     this.service = service;
     this.t = t;
@@ -24,7 +24,7 @@ export class CatalogController {
 
     this.list = new ListView(
       { region: this.region, list: $("[data-catalog-list]"), empty: $("[data-catalog-empty]"), error: $("[data-catalog-error]") },
-      { t, toolUrl: (tool) => `#/item/${tool.id}`, onRetry: () => this.load() },
+      { t, likeButton, toolUrl: (tool) => `#/item/${tool.id}`, onRetry: () => this.load() },
     );
     this.filters = new FiltersView($("[data-catalog-filters]"), { onChange: (patch) => this.update(patch) });
     this.paginator = new Paginator($("[data-catalog-pagination]"), { t, onChange: (page) => this.goToPage(page) });

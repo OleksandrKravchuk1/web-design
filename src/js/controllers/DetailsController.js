@@ -1,7 +1,7 @@
 import { DetailsView } from "../views/DetailsView.js";
 
 export class DetailsController {
-  constructor(root, { service, t, lang, onMissing, onTitle }) {
+  constructor(root, { service, t, lang, likeButton, onMissing, onTitle }) {
     this.service = service;
     this.onMissing = onMissing;
     this.onTitle = onTitle;
@@ -11,7 +11,7 @@ export class DetailsController {
     const region = root.querySelector("[data-details]");
     this.view = new DetailsView(
       { region, content: region.querySelector("[data-details-content]"), error: region.querySelector("[data-details-error]") },
-      { t, lang, onRetry: () => this.load(this.id, { focus: true }) },
+      { t, lang, likeButton, onRetry: () => this.load(this.id, { focus: true }) },
     );
   }
 

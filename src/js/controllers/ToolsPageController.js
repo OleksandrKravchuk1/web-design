@@ -1,4 +1,6 @@
 import { HashRouter } from "../router/HashRouter.js";
+import { LikeStore } from "../services/LikeStore.js";
+import { LikeButtons } from "../components/LikeButtons.js";
 import { CatalogController } from "./CatalogController.js";
 import { DetailsController } from "./DetailsController.js";
 
@@ -12,11 +14,15 @@ export class ToolsPageController {
     this.listScroll = 0;
     this.openedId = null;
 
-    this.catalog = new CatalogController(root, { service, t });
+    const likes = new LikeButtons(root, { store: new LikeStore(service), status: root.querySelector("[data-like-status]"), t, lang });
+    const likeButton = (tool) => likes.create(tool);
+
+    this.catalog = new CatalogController(root, { service, t, likeButton });
     this.details = new DetailsController(root, {
       service,
       t,
       lang,
+      likeButton,
       onMissing: () => this.showNotFound({ focus: true }),
       onTitle: (name) => this.setTitle(name),
     });

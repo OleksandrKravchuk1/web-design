@@ -74,6 +74,10 @@
     border-top: 1px solid $color-border;
   }
 
+  &__actions {
+    @include flex(row, flex-end, center, space(2));
+  }
+
   &__status {
     @include flex(row, flex-start, center, space(2));
     @include text-style(12px, 1.4, 600);

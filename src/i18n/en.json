@@ -433,12 +433,15 @@
       "version": "Version",
       "released": "Released",
       "stars": "Stars",
-      "likes": "Likes",
       "runs": "Runs"
     }
   },
   "notFound": {
     "title": "Page not found",
     "text": "This address does not match any tool or section."
+  },
+  "like": {
+    "label": "Like {name}, {count} likes",
+    "error": "Could not save your like. Please try again."
   }
 }

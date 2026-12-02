@@ -6,12 +6,13 @@ const WORKSPACES = { "json-formatter": "./tool.html?tool=json-formatter" };
 const COPY_RESET_DELAY = 2000;
 
 export class DetailsView {
-  constructor({ region, content, error }, { t, lang, onRetry } = {}) {
+  constructor({ region, content, error }, { t, lang, likeButton, onRetry } = {}) {
     this.region = region;
     this.content = content;
     this.error = error;
     this.t = t ?? ((key) => key);
     this.lang = lang;
+    this.likeButton = likeButton;
 
     this.error.querySelector("[data-action='retry']").addEventListener("click", () => onRetry?.());
   }
@@ -67,6 +68,7 @@ export class DetailsView {
       this.heading,
       h("p", { className: "dt-details__lead" }, tool.description),
       h("p", { className: "dt-details__actions" }, [
+        this.likeButton?.(tool),
         workspace ? h("a", { className: "dt-button dt-button--accent", href: workspace }, this.t("details.workspace")) : null,
         h("a", { className: "dt-button dt-button--secondary", href: "#/list" }, this.t("details.back")),
       ]),
@@ -78,7 +80,6 @@ export class DetailsView {
       ["version", `v${tool.version}`],
       ["released", h("time", { datetime: tool.datePublished }, formatDate(tool.datePublished, this.lang))],
       ["stars", `★ ${formatNumber(tool.stars, this.lang)}`],
-      ["likes", `♥ ${formatNumber(tool.likes, this.lang)}`],
       ["runs", this.t(tool.local ? "details.local" : "details.network")],
     ];
     return h(

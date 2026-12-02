@@ -102,9 +102,12 @@ export class ItemService {
   }
 
   async setLikes(id, likes) {
-    const { data } = await this.client.patch(`${this.resource}/${id}`, { likes });
-    this.cache.invalidate(this.resource);
-    return data;
+    try {
+      const { data } = await this.client.patch(`${this.resource}/${id}`, { likes });
+      return data;
+    } finally {
+      this.cache.invalidate(this.resource);
+    }
   }
 
   withCategory(tool, categories) {
