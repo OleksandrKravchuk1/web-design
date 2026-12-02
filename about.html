@@ -120,6 +120,82 @@
     <% }) %>
   </section>
 
+  <section class="dt-suggest" id="suggest" aria-labelledby="suggest-title">
+    <p class="dt-suggest__eyebrow" data-i18n="suggest.eyebrow"><%= t("suggest.eyebrow") %></p>
+    <h2 class="dt-suggest__title" id="suggest-title" data-i18n="suggest.title"><%= t("suggest.title") %></h2>
+    <p class="dt-suggest__lead" data-i18n="suggest.lead"><%= t("suggest.lead") %></p>
+
+    <form class="dt-form" data-suggest-form action="./about.html#suggest" method="get" aria-labelledby="suggest-title">
+      <p class="dt-form__note" data-i18n="suggest.required"><%= t("suggest.required") %></p>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-name"><span data-i18n="suggest.fields.name"><%= t("suggest.fields.name") %></span> <span class="dt-form__required" aria-hidden="true">*</span></label>
+        <input class="dt-form__input" id="suggest-name" name="name" type="text" required minlength="3" maxlength="60" autocomplete="off" aria-describedby="suggest-name-hint" placeholder="<%= t("suggest.placeholders.name") %>" data-i18n-attr="placeholder:suggest.placeholders.name">
+        <p class="dt-form__hint" id="suggest-name-hint" data-i18n="suggest.hints.name"><%= t("suggest.hints.name") %></p>
+        <p class="dt-form__error" data-error-for="name"></p>
+      </div>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-category"><span data-i18n="suggest.fields.category"><%= t("suggest.fields.category") %></span> <span class="dt-form__required" aria-hidden="true">*</span></label>
+        <select class="dt-form__input" id="suggest-category" name="category" required>
+          <option value="" data-i18n="suggest.fields.categoryPlaceholder"><%= t("suggest.fields.categoryPlaceholder") %></option>
+        </select>
+        <p class="dt-form__error" data-error-for="category"></p>
+      </div>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-email"><span data-i18n="suggest.fields.email"><%= t("suggest.fields.email") %></span> <span class="dt-form__required" aria-hidden="true">*</span></label>
+        <input class="dt-form__input" id="suggest-email" name="email" type="email" required maxlength="120" autocomplete="email" spellcheck="false" placeholder="<%= t("suggest.placeholders.email") %>" data-i18n-attr="placeholder:suggest.placeholders.email">
+        <p class="dt-form__error" data-error-for="email"></p>
+      </div>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-github"><span data-i18n="suggest.fields.github"><%= t("suggest.fields.github") %></span></label>
+        <input class="dt-form__input" id="suggest-github" name="github" type="text" pattern="@?[A-Za-z0-9](?:[A-Za-z0-9\-]{0,38})" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="suggest-github-hint" placeholder="<%= t("suggest.placeholders.github") %>" data-i18n-attr="placeholder:suggest.placeholders.github">
+        <p class="dt-form__hint" id="suggest-github-hint" data-i18n="suggest.hints.github"><%= t("suggest.hints.github") %></p>
+        <p class="dt-form__error" data-error-for="github"></p>
+      </div>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-url"><span data-i18n="suggest.fields.url"><%= t("suggest.fields.url") %></span></label>
+        <input class="dt-form__input" id="suggest-url" name="url" type="url" maxlength="200" autocomplete="url" spellcheck="false" aria-describedby="suggest-url-hint" placeholder="<%= t("suggest.placeholders.url") %>" data-i18n-attr="placeholder:suggest.placeholders.url">
+        <p class="dt-form__hint" id="suggest-url-hint" data-i18n="suggest.hints.url"><%= t("suggest.hints.url") %></p>
+        <p class="dt-form__error" data-error-for="url"></p>
+      </div>
+
+      <div class="dt-form__field">
+        <label class="dt-form__label" for="suggest-uses"><span data-i18n="suggest.fields.uses"><%= t("suggest.fields.uses") %></span> <span class="dt-form__required" aria-hidden="true">*</span></label>
+        <input class="dt-form__input" id="suggest-uses" name="usesPerWeek" type="number" required min="1" max="500" step="1" inputmode="numeric" aria-describedby="suggest-uses-hint">
+        <p class="dt-form__hint" id="suggest-uses-hint" data-i18n="suggest.hints.uses"><%= t("suggest.hints.uses") %></p>
+        <p class="dt-form__error" data-error-for="usesPerWeek"></p>
+      </div>
+
+      <div class="dt-form__field dt-form__field--wide">
+        <label class="dt-form__label" for="suggest-description"><span data-i18n="suggest.fields.description"><%= t("suggest.fields.description") %></span> <span class="dt-form__required" aria-hidden="true">*</span></label>
+        <textarea class="dt-form__input dt-form__textarea" id="suggest-description" name="description" rows="5" required minlength="20" maxlength="500" aria-describedby="suggest-description-hint suggest-description-counter" placeholder="<%= t("suggest.placeholders.description") %>" data-i18n-attr="placeholder:suggest.placeholders.description"></textarea>
+        <output class="dt-form__counter" id="suggest-description-counter" for="suggest-description" data-counter-for="description">0 / 500</output>
+        <p class="dt-form__hint" id="suggest-description-hint" data-i18n="suggest.hints.description"><%= t("suggest.hints.description") %></p>
+        <p class="dt-form__error" data-error-for="description"></p>
+      </div>
+
+      <div class="dt-form__field dt-form__field--wide">
+        <label class="dt-form__check">
+          <input id="suggest-consent" name="consent" type="checkbox" required>
+          <span data-i18n="suggest.fields.consent"><%= t("suggest.fields.consent") %></span>
+          <span class="dt-form__required" aria-hidden="true">*</span>
+        </label>
+        <p class="dt-form__error" data-error-for="consent"></p>
+      </div>
+
+      <p class="dt-form__actions">
+        <button class="dt-button dt-button--accent" type="submit" data-i18n="suggest.actions.submit"><%= t("suggest.actions.submit") %></button>
+        <button class="dt-button dt-button--ghost" type="reset" data-i18n="suggest.actions.reset"><%= t("suggest.actions.reset") %></button>
+      </p>
+
+      <p class="dt-form__status" data-status role="status"></p>
+    </form>
+  </section>
+
   <aside class="dt-cta dt-cta--github" aria-labelledby="contribute-title">
     <p class="dt-cta__eyebrow"><code>git clone <%= site.repository %>.git</code></p>
     <h2 class="dt-cta__title" id="contribute-title" data-i18n="about.contribute.title"><%= t("about.contribute.title") %></h2>
@@ -130,6 +206,7 @@
         <data value="<%= site.stars %>">★ <%= site.stars %></data>
       </a>
       <a class="dt-button dt-button--secondary" href="<%= site.repository %>#readme" data-i18n="about.contribute.guide"><%= t("about.contribute.guide") %></a>
+      <a class="dt-button dt-button--ghost" href="#suggest" data-i18n="about.contribute.suggest"><%= t("about.contribute.suggest") %></a>
     </p>
   </aside>
 </main>

@@ -40,7 +40,7 @@ function templateData() {
     featured: tools.filter((tool) => tool.featured).sort((a, b) => a.featured - b.featured),
     year: new Date().getFullYear(),
     t,
-    toolUrl: (tool) => `tool.html?tool=${tool.slug}`,
+    toolUrl: (tool) => (tool.slug === "json-formatter" ? `tool.html?tool=${tool.slug}` : `tools.html#/item/${tool.id}`),
   };
 }
 

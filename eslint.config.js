@@ -14,6 +14,7 @@ export default [
       "no-console": "off",
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       "no-undef": "error",
+      "no-empty": ["error", { allowEmptyCatch: true }],
       eqeqeq: ["warn", "always"],
       curly: ["warn", "all"],
     },

@@ -9,15 +9,32 @@
 
 ## Запуск
 
+Дані застосунку віддає локальний json-server, тому потрібні **два процеси: API і фронтенд**.
+
 ```bash
 npm install
-npm run dev        # Vite (http://localhost:5173) + json-server (http://localhost:5174)
+
+npm run dev        # обидва разом: json-server (http://localhost:5174) + Vite (http://localhost:5173)
+
+npm run api        # лише API (json-server, --delay 300)
+npm run dev:vite   # лише фронтенд
+
+npm run lint       # ESLint + stylelint
 npm run build      # lint → перевірка шаблонів → vite build → валідація HTML і посилань
-npm run preview    # перегляд зібраного dist/
+npm run preview    # перегляд зібраного dist/ (API має бути запущений окремо)
 ```
 
-Preview публікується на GitHub Pages workflow-ом `.github/workflows/deploy.yml`
-(Settings → Pages → Source: **GitHub Actions**).
+Адресу API можна змінити змінною середовища `VITE_API_URL` під час збірки або запуску Vite
+(за замовчуванням `http://localhost:5174`).
+
+## Live preview
+
+https://oleksandrkravchuk1.github.io/web-design/ — публікується на GitHub Pages workflow-ом
+`.github/workflows/deploy.yml` з гілки `main` (Settings → Pages → Source: **GitHub Actions**).
+
+> json-server працює лише локально, тому на GitHub Pages каталог, деталі інструментів і форма не отримують
+> даних (показується стан помилки з кнопкою Retry). **Для повної функціональності потрібен локальний запуск**
+> командою `npm run dev`.
 
 ## Структура
 
@@ -27,12 +44,10 @@ src/
   templates/partials/   # EJS: head, header, footer, tool-card, breadcrumbs, picture
   i18n/en.json uk.json  # словники; EJS бере англійський текст з en.json під час збірки
   data/site.json        # назва, версія, посилання на репозиторій
-  js/main.js            # ЛР2: лише i18n; ЛР4: каталог, фільтри, API
-  js/core/i18n.js       # застосування data-i18n / data-i18n-attr
-  js/api/               # axios + ендпоінти теми 7 (для ЛР4)
+  js/                   # ЛР4: ES-модулі та класи (див. розділ «ЛР 4»)
   styles/               # SCSS, архітектура 7-1 (ЛР3)
 public/images/          # адаптивні зображення (webp + jpg, кілька ширин)
-api/db.json             # json-server; t7_tools / t7_categories / t7_snippets розширено під дизайн
+api/                    # db.json, routes.json, API_MAP.md (json-server)
 scripts/                # перевірки збірки: check-src.js, check-dist.js
 ```
 
@@ -62,6 +77,8 @@ scripts/                # перевірки збірки: check-src.js, check-d
 - **Мікророзмітка schema.org**: `SoftwareApplication` (картки й сторінка інструменту: name, description,
   applicationCategory, operatingSystem, softwareVersion, offers, author, license, screenshot, datePublished),
   `ItemList` (каталог), `BreadcrumbList`, `FAQPage` (About).
+  *Починаючи з ЛР4 каталог рендериться в браузері з API, тому `ItemList` і розмітка карток на `tools.html`
+  більше не генеруються; мікророзмітка лишилась на Home, Tool details і About.*
 
 ### Бонус (до 12 балів) — підготовка до i18n
 
@@ -106,9 +123,9 @@ src/styles/
   themes/          # _default — темна тема (фон, колір тексту, color-scheme)
   base/            # reset, typography, forms, tables, animations, utilities, print
   components/      # button, pill, tool-card, search, filters, breadcrumbs, fact, view-toggle,
-                   # pagination, cta, panel, option, segmented, quick-find, faq
+                   # pagination, cta, panel, option, segmented, quick-find, faq, form, like
   layout/          # main (контейнер), skip-link, header, nav, footer, grid
-  pages/           # home, catalog, details, about — лише секції однієї сторінки
+  pages/           # home, catalog, details, item, about — лише секції однієї сторінки
 ```
 
 Кожна папка має `_index.scss` з `@forward`; партіали підключають інструменти через `@use "../abstracts" as *`.
@@ -150,6 +167,94 @@ src/styles/
 
 ---
 
-## Наступні роботи
+## ЛР 4 — JS-інтерактивність та API (json-server)
 
-- **ЛР4** — `src/js/api` + json-server `/topic7/*`: фільтри, пошук, сортування, пагінація, форми, localStorage.
+**Стек:** ES-модулі та класи без UI-фреймворків (DOM — власними засобами), `axios`, `dayjs`,
+`json-server@0.17.4`, Vite, SCSS, ESLint 9.
+
+### Структура коду
+
+```
+src/js/
+  main.js                       # точка входу
+  api/http.js                   # HttpClient (axios): базовий URL, таймаут, єдиний формат помилок
+  api/cache.js                  # RequestCache: TTL, localStorage, інвалідація
+  api/endpoints.js              # адреси колекцій
+  services/ItemService.js       # запити до інструментів: фільтри, сортування, X-Total-Count
+  services/SuggestionService.js # POST пропозицій із форми
+  services/LikeStore.js         # оптимістичне оновлення лайка і відкат
+  views/ListView.js             # картки, скелетон, порожній стан, помилка
+  views/DetailsView.js          # сторінка інструменту зі сніпетами
+  views/FiltersView.js          # форма фільтрів, дебаунс пошуку
+  views/FormView.js             # валідація, чернетка, відправка
+  components/Paginator.js       # пагінація
+  components/LikeButtons.js     # кнопки лайка
+  controllers/                  # ToolsPage, Catalog, Details, Suggest
+  router/HashRouter.js          # власний hash-роутер
+  utils/                        # queryState (стан в URL), dom, format
+  core/i18n.js                  # EN / UK
+```
+
+Поділ відповідальності: заміна бекенда зачіпає `HttpClient` та сервіси, але не views.
+
+### Дані: `api/db.json`
+
+| Колекція | Записів | Призначення |
+| --- | --- | --- |
+| `t7_tools` | 36 | головний список: `categoryId`, `local` (фільтри); `stars`, `likes`, `name`, `datePublished` (сортування) |
+| `t7_categories` | 4 | Formatters, Encoders, Converters, Generators |
+| `t7_snippets` | 72 | фрагменти коду інструменту (`toolId`) |
+| `t7_suggestions` | 0 | колекція під форму (заповнюється через POST) |
+
+Маршрути (`api/routes.json`, докладніше — [api/API_MAP.md](api/API_MAP.md)):
+`GET /topic7/tools`, `GET /topic7/tools/:id`, `PATCH /topic7/tools/:id`, `GET /topic7/tools/:id/snippets`,
+`GET /topic7/categories`, `GET /topic7/snippets`, `GET|POST /topic7/suggestions`.
+
+Лайки та надіслані пропозиції записуються безпосередньо в `api/db.json`.
+Повернути початкові дані: `git restore api/db.json`.
+
+### Обов'язкова частина (6 балів)
+
+| Вимога | Як виконано |
+| --- | --- |
+| Дані з API через http-клієнт | усі запити йдуть через `HttpClient`; views не викликають axios |
+| Класова організація | `HttpClient`, `ItemService`, `ListView`, `Paginator` та інші класи |
+| Фільтр, пошук, сортування | на сервері: категорія, «Client-side only», `q`; сортування за популярністю, лайками, датою, назвою |
+| Пошук із дебаунсом | 300 мс; застарілий запит скасовується через `AbortController` |
+| Пагінація | кількість сторінок із `X-Total-Count`; Prev / Next блокуються; 9, 18 або 36 на сторінку; зміна фільтра повертає на першу |
+| Стан у URL | `?q=&category=&local=&sort=&page=&limit=`; працюють Back / Forward і поширення посилання |
+| Форма з валідацією | «Suggest a micro-utility» (`about.html#suggest`): `required`, `pattern`, `type`, `min` / `max`, `minlength` / `maxlength`, `setCustomValidity` (лише https), власні повідомлення, `aria-invalid`, `aria-describedby` |
+| Збереження даних форми | чернетка в `localStorage`, відправка POST; чернетка очищується лише після успіху |
+
+### Додаткова частина (до 10 балів)
+
+| Вимога | Як виконано |
+| --- | --- |
+| Кешування з інвалідацією | TTL 60 с, пам'ять + `localStorage`; PATCH скидає кеш інструментів, POST — пропозицій; помилки не кешуються |
+| Стани завантаження і помилок | скелетони, `aria-busy`, порожній стан, `role="alert"` із кнопкою Retry |
+| Hash-роутер | `tools.html#/list`, `#/item/:id`, сторінка «Page not found» для невідомого маршруту чи неіснуючого id |
+
+### Бонус (до 12 балів)
+
+**Лайк з оптимістичним оновленням і відкатом:** лічильник змінюється одразу, PATCH виконується у фоні,
+при помилці значення повертається назад і з'являється повідомлення (`role="status"`).
+Повторний клік знімає лайк; вподобане запам'ятовується в браузері.
+
+### Як перевірити
+
+| Сценарій | Дії |
+| --- | --- |
+| Стан у URL | задати фільтри → скопіювати адресу в нову вкладку → натиснути Back |
+| Кеш | DevTools → Network: перезавантажити каталог протягом хвилини — запитів до API немає |
+| Помилка і Retry | зупинити `npm run api`, очистити Local Storage, перезавантажити; запустити API і натиснути Retry |
+| Відкат лайка | запустити `npm run api` і `npm run dev:vite` у різних терміналах, зупинити API, натиснути ♥ |
+| Hash-роутер | відкрити `tools.html#/item/5` та `tools.html#/abc` |
+| Форма | надіслати порожню; заповнити частково й перезавантажити; надіслати валідну |
+
+### Обмеження
+
+- PATCH передає нове значення лічильника, а не приріст: json-server не має атомарного інкременту.
+- Ручні зміни в `db.json` стають видимими на сайті після завершення TTL кешу.
+- Головна сторінка, як і раніше, генерується під час збірки з `db.json` (EJS); каталог, деталі та форма
+  працюють з API.
+- `tool.html` — статичний макет робочої області JSON Formatter.

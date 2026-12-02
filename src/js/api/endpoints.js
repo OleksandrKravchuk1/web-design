@@ -1,5 +1,6 @@
 export const endpoints = {
-  items: "/test/items",
-  categories: "/test/categories",
-  reviews: "/test/reviews"
+  tools: "/topic7/tools",
+  categories: "/topic7/categories",
+  snippets: "/topic7/snippets",
+  suggestions: "/topic7/suggestions",
 };

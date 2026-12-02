@@ -1,0 +1,75 @@
+@use "../abstracts" as *;
+
+.dt-details {
+  &__content {
+    @include flex(column, flex-start, stretch, space(8));
+  }
+
+  &__header {
+    @include flex(column, flex-start, flex-start, space(3));
+  }
+
+  &__title:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &__lead {
+    @include lead;
+  }
+
+  &__actions {
+    @include flex(row, flex-start, center, space(3));
+
+    flex-wrap: wrap;
+  }
+
+  &__facts {
+    @include flex(row, flex-start, center, space(4) space(8));
+    @include card;
+
+    flex-wrap: wrap;
+    padding: space(4);
+  }
+
+  &__snippets,
+  &__list {
+    @include flex(column, flex-start, stretch, space(4));
+  }
+}
+
+.dt-snippet {
+  @include card;
+
+  overflow: hidden;
+
+  &__caption {
+    @include flex(row, flex-start, center, space(3));
+
+    padding: space(2) space(3);
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    @include text-style(14px, 1.4, 600);
+  }
+
+  &__language {
+    @include eyebrow($color-text-muted);
+
+    margin-right: auto;
+  }
+
+  &__code {
+    @include text-style(13px, 1.6);
+    @include focus-ring;
+
+    margin: 0;
+    padding: space(3);
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    outline-offset: -2px;
+    background: $color-bg;
+    font-family: $font-mono;
+  }
+}

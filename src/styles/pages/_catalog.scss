@@ -57,6 +57,19 @@
   }
 }
 
+.dt-catalog {
+  scroll-margin-top: space(4);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: space(2);
+  }
+}
+
 .dt-empty {
   @include flex(column, center, center, space(3));
 
@@ -67,6 +80,15 @@
 
   &__text {
     color: $color-text-muted;
+  }
+
+  &--error {
+    border-color: alpha($color-error, 0.5);
+    background: alpha($color-error, 0.06);
+  }
+
+  &--error &__title {
+    color: $color-error;
   }
 }
 

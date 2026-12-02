@@ -33,7 +33,9 @@
     color: $color-bg;
   }
 
+  &__link:disabled,
   &__link--disabled {
+    cursor: default;
     border-color: transparent;
     background: transparent;
     color: $color-text-muted;

@@ -16,4 +16,16 @@
       @include col(4);
     }
   }
+
+  &--list &__item {
+    @include col(12);
+
+    @include media-up(md) {
+      @include col(12);
+    }
+
+    @include media-up(lg) {
+      @include col(12);
+    }
+  }
 }

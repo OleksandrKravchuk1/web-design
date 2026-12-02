@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
-    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+    "dev": "concurrently -n api,web -c blue,green \"npm:api\" \"vite\"",
+    "dev:vite": "vite",
+    "api": "json-server --watch api/db.json --routes api/routes.json --port 5174 --delay 300",
     "build": "npm run lint && npm run validate:src && vite build && npm run validate",
     "build:vite": "npm run build",
     "preview": "vite preview",

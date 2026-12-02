@@ -1,0 +1,60 @@
+@use "../abstracts" as *;
+
+.dt-like {
+  @include flex(row, center, center, space(2));
+  @include text-style(13px, 1, 600);
+  @include focus-ring;
+  @include transition(border-color, color);
+
+  min-width: rem(72px);
+  min-height: rem(40px);
+  padding: space(2) space(3);
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: transparent;
+  color: $color-text-muted;
+  font-family: $font-mono;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-error;
+    color: $color-text;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: alpha($color-error, 0.6);
+    background: alpha($color-error, 0.1);
+    color: $color-text;
+  }
+
+  &[aria-pressed="true"] &__icon {
+    color: $color-error;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: progress;
+  }
+}
+
+.dt-toast {
+  @include text-style(14px, 1.45, 500);
+
+  position: fixed;
+  z-index: 20;
+  bottom: space(6);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - #{space(8)});
+  padding: space(3) space(4);
+  border: 1px solid $color-error;
+  border-radius: $radius;
+  background: $color-surface-alt;
+  transform: translateX(-50%);
+
+  &:empty {
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+}

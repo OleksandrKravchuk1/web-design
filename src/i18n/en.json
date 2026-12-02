@@ -136,8 +136,9 @@
     },
     "sort": {
       "popular": "Most Popular",
-      "name": "Alphabetical (A-Z)",
-      "recent": "Recently Added"
+      "liked": "Most Liked",
+      "recent": "Recently Added",
+      "name": "Alphabetical (A-Z)"
     },
     "count": {
       "showing": "Showing",
@@ -157,11 +158,18 @@
     "pagination": {
       "label": "Pagination",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "page": "Page"
     },
     "note": {
       "local": "Executed locally in sandbox",
       "network": "Zero network requests"
+    },
+    "results": "Tool results",
+    "noscript": "The catalog loads tools from the API and needs JavaScript.",
+    "error": {
+      "title": "Could not load micro-utilities",
+      "retry": "Retry"
     }
   },
   "about": {
@@ -259,7 +267,8 @@
       "title": "Build the next micro-utility with us on GitHub",
       "text": "Join over 140+ contributors creating the fastest developer toolkit.",
       "github": "View on GitHub",
-      "guide": "Read Contribution Guide"
+      "guide": "Read Contribution Guide",
+      "suggest": "Suggest a tool"
     }
   },
   "toolPage": {
@@ -349,5 +358,90 @@
       "title": "More tools",
       "lead": "Other micro-utilities you may need next."
     }
+  },
+  "suggest": {
+    "eyebrow": "Roadmap",
+    "title": "Suggest a micro-utility",
+    "lead": "Missing a tool in your daily workflow? Describe it and we will review it for the public roadmap.",
+    "required": "Fields marked with * are required.",
+    "fields": {
+      "name": "Tool name",
+      "category": "Category",
+      "categoryPlaceholder": "Choose a category…",
+      "email": "Email",
+      "github": "GitHub username",
+      "url": "Reference link",
+      "uses": "Uses per week",
+      "description": "What should it do?",
+      "consent": "I agree that my suggestion may be published on the public roadmap."
+    },
+    "placeholders": {
+      "name": "e.g. JSON Schema Validator",
+      "email": "you@example.com",
+      "github": "@octocat",
+      "url": "https://",
+      "description": "Inputs, outputs and the problem it solves…"
+    },
+    "hints": {
+      "name": "3–60 characters.",
+      "github": "Optional. Letters, digits and hyphens, up to 39 characters.",
+      "url": "Optional. A similar tool or a spec, https only.",
+      "uses": "A whole number from 1 to 500.",
+      "description": "20–500 characters."
+    },
+    "actions": {
+      "submit": "Send suggestion",
+      "reset": "Clear form"
+    },
+    "status": {
+      "restored": "Draft restored from your previous visit.",
+      "sending": "Sending your suggestion…",
+      "sent": "Thank you! Suggestion #{id} was sent.",
+      "failed": "Could not send the suggestion. Your draft is saved.",
+      "invalid": "Please fix the highlighted fields.",
+      "categoriesFailed": "Could not load categories."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "consent": "Please confirm to continue.",
+      "email": "Enter an email like name@example.com.",
+      "url": "Enter a full link starting with https://.",
+      "https": "Only secure https:// links are accepted.",
+      "pattern": "Please match the requested format.",
+      "github": "Use only letters, digits and hyphens (max 39), optionally starting with @.",
+      "tooShort": "Use at least {n} characters.",
+      "tooLong": "Use no more than {n} characters.",
+      "min": "The value must be at least {n}.",
+      "max": "The value must be at most {n}.",
+      "number": "Enter a whole number.",
+      "invalid": "This value is not valid."
+    }
+  },
+  "details": {
+    "back": "Back to catalog",
+    "workspace": "Open workspace",
+    "about": "About this tool",
+    "snippets": "Code snippets",
+    "noSnippets": "No snippets for this tool yet.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "error": "Could not load this tool",
+    "local": "In your browser",
+    "network": "Uses the network",
+    "facts": {
+      "version": "Version",
+      "released": "Released",
+      "stars": "Stars",
+      "runs": "Runs"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not match any tool or section."
+  },
+  "like": {
+    "label": "Like {name}, {count} likes",
+    "error": "Could not save your like. Please try again."
   }
 }

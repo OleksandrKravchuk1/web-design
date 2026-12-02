@@ -17,6 +17,20 @@
     border-color: shade($color-accent, 40%);
   }
 
+  &--skeleton {
+    min-height: rem(260px);
+    background:
+      linear-gradient(90deg, transparent 0%, alpha($color-text, 0.06) 50%, transparent 100%)
+        0 0 / 200% 100% no-repeat,
+      $color-surface;
+    animation: dt-shimmer 1.4s linear infinite;
+
+    &:hover {
+      border-color: $color-border;
+      transform: none;
+    }
+  }
+
   &__category {
     display: flex;
   }
@@ -58,6 +72,10 @@
     margin-top: auto;
     padding-top: space(3);
     border-top: 1px solid $color-border;
+  }
+
+  &__actions {
+    @include flex(row, flex-end, center, space(2));
   }
 
   &__status {

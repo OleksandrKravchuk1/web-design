@@ -12,3 +12,7 @@ main {
   flex: 1;
   padding-block: space(6) space(10);
 }
+
+.dt-route {
+  @include flex(column, flex-start, stretch, space(10));
+}
